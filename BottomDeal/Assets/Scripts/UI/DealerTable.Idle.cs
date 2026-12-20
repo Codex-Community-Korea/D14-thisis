@@ -78,7 +78,7 @@ namespace BottomDeal.UI
             int target=!choosing?0:Game.Look==Gaze.Alert?1:Game.Look==Gaze.Gap?2:0;
             bool allow=play && !Game.Over && !(Game.Caught && Game.CutIn>0) &&
                 (jin?portrait.enabled:layers) && guest.idlePortrait && guest.alertPortrait && guest.gapPortrait;
-            float now=Time.unscaledTime;
+            float now=GameTime;
             // A false call keeps the current gaze. While Jin reaches, only the light follows it.
             bool movingHead=AdvanceFocus(target,allow,now) && !Reaching;
             bool idle=choosing && !Reaching && Game.Practice==Lesson.None && Game.CutIn<=0 && Game.Slow<=0 &&

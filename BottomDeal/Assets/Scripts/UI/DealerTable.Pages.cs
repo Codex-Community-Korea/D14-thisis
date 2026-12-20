@@ -7,7 +7,7 @@ namespace BottomDeal.UI
         // Button hit areas remain fixed throughout the entrance of each scene.
         private void SamplePage()
         {
-            float t = Mathf.Max(0f, Time.unscaledTime - pageStart);
+            float t = Mathf.Max(0f, GameTime - pageStart);
             switch (ScreenPage)
             {
                 case Page.Epilogue:

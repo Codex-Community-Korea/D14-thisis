@@ -6,6 +6,7 @@ namespace BottomDeal.UI
     // Keep the pointer target fixed while the artwork inside it grows.
     public sealed class ItemHover : MonoBehaviour
     {
+        private DealerTable table;
         private RectTransform target, picture;
         private Behaviour rim;
         private Vector3 original;
@@ -13,6 +14,7 @@ namespace BottomDeal.UI
 
         internal void Bind(RectTransform visual, Behaviour outline, float hoverScale = 1.2f)
         {
+            table = GetComponentInParent<DealerTable>();
             target = (RectTransform)transform;
             picture = visual;
             original = visual.localScale;
@@ -34,6 +36,7 @@ namespace BottomDeal.UI
 
         private void LateUpdate()
         {
+            if (table && table.Suspended) return;
             var mouse = Mouse.current;
             bool over = mouse != null && RectTransformUtility.RectangleContainsScreenPoint(target,mouse.position.ReadValue());
             float next = Mathf.MoveTowards(progress,over ? 1 : 0,Time.unscaledDeltaTime/.13f);

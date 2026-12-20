@@ -88,7 +88,7 @@ namespace BottomDeal.UI
         {
             CloseSoundSettings();
             ScreenPage = page;
-            pageStart = Time.unscaledTime;
+            pageStart = GameTime;
             menuPressed = null;
             pressedBeforeReveal = signedOff = false;
             pressed = null;
@@ -156,10 +156,10 @@ namespace BottomDeal.UI
             switch (ScreenPage)
             {
                 case Page.Epilogue:
-                    if (Time.unscaledTime - pageStart < .35f) return;
+                    if (GameTime - pageStart < .35f) return;
                     if (!storyComplete || !sawBalance)
                     {
-                        pageStart = Time.unscaledTime - StoryDuration;
+                        pageStart = GameTime - StoryDuration;
                         SamplePage();
                         PlayProgressChime();
                         return;

@@ -126,11 +126,11 @@ namespace BottomDeal.UI
                 Lesson.Complete => "연습 완료",
                 _ => "적발 연습"
             } :
-                timeoutUntil > Time.unscaledTime ? "다음 패" :
+                timeoutUntil > GameTime ? "다음 패" :
                 ended ? "패 선택" : paused ? "시간 정지" :
                 "남은 시간";
             string detail = practice || ended ? "" :
-                timeoutUntil > Time.unscaledTime ? $"시간 초과   의심 +{guest.pressure.timeoutRisk}%" :
+                timeoutUntil > GameTime ? $"시간 초과   의심 +{guest.pressure.timeoutRisk}%" :
                 Game.WhiskyLeft > 0 ? $"위스키   빈틈 {Mathf.Ceil(Game.WhiskyLeft * 10) / 10:0.0}초" :
                 Game.RoundItem == ActiveItem.TimeBank ? $"회중시계   적발 {Game.CatchSeconds:0.00}초" :
                 Game.RoundItem == ActiveItem.Shuffle ? $"칩 셔플   경계 +{guest.pressure.shuffleRisk}%" : "";

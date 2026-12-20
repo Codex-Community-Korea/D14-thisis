@@ -38,7 +38,7 @@ namespace BottomDeal.UI
             stage.SetAsLastSibling();
             stage.localScale=Vector3.one*Mathf.Min(shelf.rect.width/720f,shelf.rect.height/300f);
             cabinetKind=item;
-            cabinetStart=Time.unscaledTime;
+            cabinetStart=GameTime;
             cabinetFx.gameObject.SetActive(true);
             SampleCabinetEffect();
         }
@@ -52,7 +52,7 @@ namespace BottomDeal.UI
         private void SampleCabinetEffect()
         {
             if (cabinetKind==ActiveItem.None) return;
-            float t=1000f*(Time.unscaledTime-cabinetStart);
+            float t=1000f*(GameTime-cabinetStart);
             float duration=cabinetKind==ActiveItem.Whisky?850: cabinetKind==ActiveItem.TimeBank?700:780;
             if (t>=duration || Game==null || Game.RoundItem!=cabinetKind || Game.Round.Result.HasValue || Game.Over)
             {
