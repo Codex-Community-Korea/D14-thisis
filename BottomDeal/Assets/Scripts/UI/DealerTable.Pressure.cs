@@ -41,7 +41,7 @@ namespace BottomDeal.UI
             suspicion = Label(surface,"",1556,173,137,48,26,Paper,true,TextAnchor.MiddleLeft);
             gaze = Label(surface,"",1693,173,71,48,25,Paper,true);
             suspicionBar = Meter(1773,192,91,Mint);
-            risk = Label(surface,"",1510,218,354,44,23,Muted,false,TextAnchor.MiddleLeft);
+            risk = Label(surface,"",1510,218,354,44,27,Muted,false,TextAnchor.MiddleLeft);
 
             const int width = 808, padding = 32;
             banner = Rect(surface,"Response",(1920-width)/2,320,width,106);
@@ -83,7 +83,7 @@ namespace BottomDeal.UI
             suspicion.color = suspicionBar.color = level < .5f
                 ? Color.Lerp(Mint,Gold,level * 2f)
                 : Color.Lerp(Gold,new Color32(255,96,82,255),level * 2f - 1f);
-            risk.text = active ? $"확인 또는 밑장   +{Game.Risk}%" :
+            risk.text = active ? $"확인 또는 밑장 +{Game.Risk}%" :
                 lesson != Lesson.None ? "연습 기록은 본게임 전 초기화" : "라운드 종료";
             if (plan?.Kind == Trick.Switch && !Game.Fake)
                 guestRow.At(plan.Value.Index).Show(art,plan.Value.Card);
