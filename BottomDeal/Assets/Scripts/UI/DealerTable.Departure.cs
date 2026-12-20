@@ -113,13 +113,17 @@ namespace BottomDeal.UI
                 SampleDeparture(t);
                 return;
             }
+            RestoreDepartureLedger();
+            ShowPage(Page.Epilogue);
+        }
+
+        private void RestoreDepartureLedger()
+        {
             ledger.SetParent(resultScene,false);
             ledger.gameObject.SetActive(true);
             ledger.SetAsFirstSibling();
             ledger.GetComponent<RectMask2D>().padding = Vector4.zero;
             departure.gameObject.SetActive(false);
-            muteButton.gameObject.SetActive(true);
-            ShowPage(Page.Epilogue);
         }
     }
 }
