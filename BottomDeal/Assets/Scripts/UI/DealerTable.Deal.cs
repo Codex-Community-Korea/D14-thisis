@@ -8,6 +8,23 @@ namespace BottomDeal.UI
         private RectTransform topPile, bottomPile, dealPile, returnRow;
         private Vector2 pileHome, cardHome;
         private int returnIndex;
+        private bool dealingToGuest, switchingTurn;
+        private string priorDealPrompt, nextDealPrompt;
+
+        // Presentation only. Input, time, totals and the result are owned by Stage.
+        private void SampleLanding(float ms)
+        {
+            float slide = DealEase(ms / 88f);
+            bool placed = ms >= PlaceMs - .0001f;
+            float turnMix = DealEase((ms - 64f) / 80f);
+            guestRow.SampleLanding(dealingToGuest, slide, placed, turnMix);
+            dealerRow.SampleLanding(!dealingToGuest, slide, placed, turnMix);
+            if (!switchingTurn) return;
+            message.text = placed ? nextDealPrompt : priorDealPrompt;
+            var tint = Color.Lerp(Gold, Mint, turnMix);
+            tint.a = .25f + .75f * DealEase(Mathf.Abs(ms - PlaceMs) / 40f);
+            message.color = tint;
+        }
 
         private void BuildDealPiles()
         {
@@ -31,6 +48,10 @@ namespace BottomDeal.UI
         {
             SamplePeeks(true);
             PlayDeal(toGuest);
+            dealingToGuest = toGuest;
+            switchingTurn = toGuest && Game.Practice == Rules.Lesson.None &&
+                !Game.Over && !Game.Round.Result.HasValue && Game.Round.CurrentTurn == Rules.Turn.Dealer;
+            nextDealPrompt = message.text;
             moving = (toGuest ? guestRow : dealerRow).Last;
             // Keep the verdict off the moving wrist until the hand is back.
             if (roundResult.gameObject.activeSelf)
@@ -65,6 +86,7 @@ namespace BottomDeal.UI
         {
             if (progress >= 1f) { FinishDeal(); return; }
             float ms = 160f * Mathf.Clamp01(progress);
+            SampleLanding(ms);
             float u = Mathf.Clamp01((ms - PickMs) / (PlaceMs - PickMs));
             bool under = dealPile == bottomPile;
             float lift = under ? DealEase(ms / PickMs) * (1f - DealEase(u / .62f)) : 0f;
@@ -101,6 +123,7 @@ namespace BottomDeal.UI
         {
             SampleDrawHand(1,false);
             if (!moving) return;
+            SampleLanding(160f);
             dealPile.anchoredPosition = pileHome;
             dealPile.localRotation = Quaternion.identity;
             moving.SetParent(returnRow, false);

@@ -113,6 +113,7 @@ namespace BottomDeal.UI
         private sealed class CardView
         {
             public RectTransform Root;
+            public float PreviousX, SlotX;
             private readonly Image face, suit, corner;
             private readonly Text rank;
             private readonly GameObject back;
@@ -160,6 +161,10 @@ namespace BottomDeal.UI
             private readonly Text total, title;
             private readonly Image rim;
             private readonly Color active;
+            private int visibleCount;
+            private string priorSum, nextSum;
+            private Color priorInk, nextInk;
+            private bool wasActive, isActive;
             public RectTransform Last { get; private set; }
             public CardView At(int index) => cards[index];
 
@@ -175,9 +180,18 @@ namespace BottomDeal.UI
 
             public void Show(DealerTable ui, IReadOnlyList<Card> hand, int sum, bool turn)
             {
-                if (this == ui.guestRow) title.text = ui.guest.displayName;
-                total.text = sum.ToString();
-                total.color = Blackjack.IsBust(sum) ? Coral : Paper;
+                if (this == ui.guestRow)
+                {
+                    title.text = ui.guest.displayName;
+                    ui.priorDealPrompt = ui.message.text;
+                }
+                visibleCount = hand.Count;
+                priorSum = total.text;
+                priorInk = total.color;
+                wasActive = isActive;
+                isActive = turn;
+                total.text = nextSum = sum.ToString();
+                total.color = nextInk = Blackjack.IsBust(sum) ? Coral : Paper;
                 title.color = turn ? active : Muted;
                 rim.color = turn ? active : new Color32(60,119,111,255);
                 const int width = 92;
@@ -190,9 +204,32 @@ namespace BottomDeal.UI
                     if (i >= hand.Count) continue;
                     card.Show(ui.art,hand[i]);
                     card.Root.localRotation = Quaternion.identity;
-                    card.Root.anchoredPosition = new Vector2(480 + (i-(hand.Count-1)*.5f)*gap,-64);
+                    card.PreviousX = card.Root.anchoredPosition.x;
+                    card.SlotX = 480 + (i-(hand.Count-1)*.5f)*gap;
+                    card.Root.anchoredPosition = new Vector2(card.SlotX,-64);
                     Last = card.Root;
                 }
+            }
+
+            public void SampleLanding(bool receiving, float slide, bool placed, float turnMix)
+            {
+                if (receiving)
+                {
+                    // The last view is parented to the felt and follows the dealing hand.
+                    for (int i = 0; i < visibleCount - 1; ++i)
+                    {
+                        var card = cards[i];
+                        var at = card.Root.anchoredPosition;
+                        at.x = Mathf.Lerp(card.PreviousX, card.SlotX, slide);
+                        card.Root.anchoredPosition = at;
+                    }
+                    total.text = placed ? nextSum : priorSum;
+                    total.color = placed ? nextInk : priorInk;
+                }
+                if (wasActive == isActive) return;
+                float weight = isActive ? turnMix : 1f - turnMix;
+                title.color = Color.Lerp(Muted, active, weight);
+                rim.color = Color.Lerp(new Color32(60,119,111,255), active, weight);
             }
         }
     }
