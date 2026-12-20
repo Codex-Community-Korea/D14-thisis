@@ -1,0 +1,51 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 712b8eb654c2c49ef91d86467f363f30, type: 3}
+  m_Name: Doka
+  m_EditorClassIdentifier: Assembly-CSharp::BottomDeal.GuestProfile
+  displayName: "\uBC31\uD0DC\uAC74"
+  introduction: "\uBC31\uD0DC\uAC74\uC740 \uBE48\uC190\uC73C\uB85C\uB3C4 \uB2F9\uC2E0\uC744 \uB5A0\uBD05\uB2C8\uB2E4.\n\uC18C\uB9F7\uB2E8\uACFC \uD328\uC758 \uC22B\uC790, \uBB34\uB2AC\uB97C \uC0B4\uD53C\uC138\uC694."
+  music: {fileID: 8300000, guid: 4c6f5c65deefc49a29b3c5b28a59e7f1, type: 3}
+  musicVolume: 0.07
+  idlePortrait: {fileID: 2800000, guid: 5ab1b6ae12e74acb934065582330b12f, type: 3}
+  alertPortrait: {fileID: 2800000, guid: 8543eda83c7a244b2b8230b954d6fb3a, type: 3}
+  gapPortrait: {fileID: 2800000, guid: 80c5b9dd4d9f249d797989d27f827bbe, type: 3}
+  sleevePortrait: {fileID: 0}
+  caughtPortrait: {fileID: 2800000, guid: 903d6bfd1a2da491d9f76d2baf2a95d4, type: 3}
+  reachSheet: {fileID: 0}
+  rounds: 5
+  startingFunds: 1000
+  goal: 3500
+  points: 600
+  pressure:
+    choiceSeconds: 8
+    gazeSeconds: 3
+    firstDelay: 2
+    delayRange: 3
+    catchSeconds: 1.1
+    slowSeconds: 1.5
+    cutInSeconds: 0.9
+    alertPercent: 40
+    normalPercent: 30
+    alertRisk: 35
+    normalRisk: 12
+    honestReduction: 8
+    timeoutRisk: 15
+    falseRisk: 25
+    maxAttempts: 1
+    fakePercent: 35
+    switchPercent: 50
+    hidePercent: 0
+    whiskyReduction: 25
+    shuffleRisk: 12
+    whiskySeconds: 3
+    timeBankSeconds: 0.1

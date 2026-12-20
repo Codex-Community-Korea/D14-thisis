@@ -1,0 +1,48 @@
+BOTTOM DEAL
+
+배경음악 네 곡 작곡 및 제공 — Kevin MacLeod (incompetech.com)
+I Knew a Guy — 타이틀, VIP 별실 프롤로그, 손님 소개, 클리어와 재도전 메뉴, 최종 결재
+https://www.incompetech.com/music/royalty-free/index.html?isrc=USUAN1100199
+
+Deadly Roulette — 진우의 속임수 적발 연습과 대결
+https://incompetech.com/music/royalty-free/index.html?Search=Search&isrc=USUAN1600033
+
+On the Ground — 백태건과의 대결
+https://incompetech.com/music/royalty-free/index.html?isrc=USUAN1400030
+
+Darkening Developments — 노 선생과의 대결
+https://incompetech.com/music/royalty-free/index.html?Search=Search&isrc=USUAN1100267
+
+네 곡의 라이선스
+Creative Commons Attribution 4.0 International (CC BY 4.0)
+https://creativecommons.org/licenses/by/4.0/
+
+원본 음원은 편집하지 않았으며 게임에서 곡별 재생 음량을 조절하고 반복 재생합니다.
+
+퇴장과 후일담 음악
+첫차 — BOTTOM DEAL 팀이 직접 작곡하고 합성한 곡입니다.
+
+판정음
+시작하기, 속임수와 가짜 동작의 공통 소리, 적발, 오적발, 시간 임박, 의심 상승, 승리와 패배 효과음은 BOTTOM DEAL 팀이 직접 합성했습니다.
+
+카드 효과음 — Freesound, CC0 1.0
+https://creativecommons.org/publicdomain/zero/1.0/
+고음질 미리듣기 MP3에서 다음 구간을 발췌해 저음과 피크를 줄이고
+시작 5ms, 끝 18ms 페이드를 적용했습니다. 배분은 -29 LUFS, 확인은 -30 LUFS로 조정했습니다.
+
+손님 배분음 — slideCard00, SilverDubloons (0.161–0.321초)
+https://freesound.org/people/SilverDubloons/sounds/817575/
+딜러 배분음 — Card slide, BapttX (0.261–0.421초)
+https://freesound.org/people/BapttX/sounds/843344/
+패 확인 — Cards Loose shuffle with drawing and placing a single card, Cultureshock007 (63.679–63.859초)
+https://freesound.org/people/Cultureshock007/sounds/719539/
+
+선반 효과음 — Freesound, CC0 1.0
+https://creativecommons.org/publicdomain/zero/1.0/
+미리듣기 MP3에서 발췌해 저음과 피크를 줄이고 시작 5ms, 끝 18ms 페이드와 음량 조정을 적용했습니다.
+서비스 위스키 — Glass Ding / Toast with champagne glasses, Breviceps (2.678–3.078초, -26 LUFS)
+https://freesound.org/people/Breviceps/sounds/458408/
+회중시계 — Antique Pocket Watch Ticking and Winding, apintofmild (73.272–74.142초, -25 LUFS)
+https://freesound.org/people/apintofmild/sounds/847217/
+칩 셔플 — Handfull of Poker Chips, Za-Games (0.000–0.352초, -25 LUFS)
+https://freesound.org/people/Za-Games/sounds/540368/

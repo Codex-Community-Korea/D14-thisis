@@ -1,0 +1,51 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 712b8eb654c2c49ef91d86467f363f30, type: 3}
+  m_Name: Jin
+  m_EditorClassIdentifier: Assembly-CSharp::BottomDeal.GuestProfile
+  displayName: "\uC9C4\uC6B0"
+  introduction: "\uD5E4\uB4DC\uD3F0\uC744 \uC4F4 \uC9C4\uC6B0\uAC00 \uC18C\uB9E4\uB97C \uB9CC\uC9C0\uC791\uAC70\uB9BD\uB2C8\uB2E4.\n\uC190\uC774 \uBC18\uB300\uCABD \uC18C\uB9E4\uB85C \uB4E4\uC5B4\uAC00\uBA74 \uC7A1\uC73C\uC138\uC694."
+  music: {fileID: 8300000, guid: 8749bec5fe0c74b22bafd38bca58b8a3, type: 3}
+  musicVolume: 0.143
+  idlePortrait: {fileID: 2800000, guid: 367ea7dfe1706457f95a8396fc67a084, type: 3}
+  alertPortrait: {fileID: 2800000, guid: b138eb9bf5b8e4620a3fddf826cded50, type: 3}
+  gapPortrait: {fileID: 2800000, guid: b65b3565d852e4e19a4f0211cf97c38f, type: 3}
+  sleevePortrait: {fileID: 2800000, guid: e821183806424b98af8e272a6158dd47, type: 3}
+  caughtPortrait: {fileID: 2800000, guid: b81a26e9b837047f2b45007039339126, type: 3}
+  reachSheet: {fileID: 2800000, guid: 062ab54f856d4e23adc83bcd42baa314, type: 3}
+  rounds: 4
+  startingFunds: 1000
+  goal: 2200
+  points: 400
+  pressure:
+    choiceSeconds: 10
+    gazeSeconds: 3
+    firstDelay: 2
+    delayRange: 4
+    catchSeconds: 1.6
+    slowSeconds: 1.5
+    cutInSeconds: 0.9
+    alertPercent: 25
+    normalPercent: 30
+    alertRisk: 35
+    normalRisk: 12
+    honestReduction: 8
+    timeoutRisk: 15
+    falseRisk: 25
+    maxAttempts: 1
+    fakePercent: 0
+    switchPercent: 0
+    hidePercent: 0
+    whiskyReduction: 25
+    shuffleRisk: 12
+    whiskySeconds: 3
+    timeBankSeconds: 0.1

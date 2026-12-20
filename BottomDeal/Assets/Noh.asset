@@ -1,0 +1,51 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 712b8eb654c2c49ef91d86467f363f30, type: 3}
+  m_Name: Noh
+  m_EditorClassIdentifier: Assembly-CSharp::BottomDeal.GuestProfile
+  displayName: "\uB178 \uC120\uC0DD"
+  introduction: "\uB178 \uC120\uC0DD\uC740 \uD328\uB97C \uD55C \uC7A5\uC529 \uAC10\uCD94\uAE30\uB3C4 \uD569\uB2C8\uB2E4.\n\uC190\uC5D0 \uB4E0 \uCE74\uB4DC\uC640 \uB0A8\uC740 \uD328\uB97C \uB300\uC870\uD558\uC138\uC694."
+  music: {fileID: 8300000, guid: b777743da633f42519a930146accbc92, type: 3}
+  musicVolume: 0.097
+  idlePortrait: {fileID: 2800000, guid: d479011b8944435ba9eaf6de2d883846, type: 3}
+  alertPortrait: {fileID: 2800000, guid: fc23730d4fc34403f87974306a309e50, type: 3}
+  gapPortrait: {fileID: 2800000, guid: 0bf66a2bf3892404d8e12478c3a55051, type: 3}
+  sleevePortrait: {fileID: 0}
+  caughtPortrait: {fileID: 2800000, guid: 347be6810daca49449dfc8adb3264f2b, type: 3}
+  reachSheet: {fileID: 0}
+  rounds: 5
+  startingFunds: 1000
+  goal: 5000
+  points: 800
+  pressure:
+    choiceSeconds: 6
+    gazeSeconds: 3
+    firstDelay: 2
+    delayRange: 2
+    catchSeconds: 0.7
+    slowSeconds: 1.5
+    cutInSeconds: 0.9
+    alertPercent: 50
+    normalPercent: 30
+    alertRisk: 35
+    normalRisk: 12
+    honestReduction: 8
+    timeoutRisk: 15
+    falseRisk: 25
+    maxAttempts: 2
+    fakePercent: 45
+    switchPercent: 33
+    hidePercent: 33
+    whiskyReduction: 25
+    shuffleRisk: 12
+    whiskySeconds: 3
+    timeBankSeconds: 0.1
