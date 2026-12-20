@@ -189,22 +189,27 @@ namespace BottomDeal.UI
             if (ScreenPage != previous) PlayProgressChime();
         }
 
+        private bool TryDemoShortcut()
+        {
+            var keyboard = Keyboard.current;
+            if (keyboard == null) return false;
+            for (int i = 0; i < guests.Length && i < 3; i++)
+            {
+                if (!keyboard[Key.F1 + i].wasPressedThisFrame) continue;
+                if (ScreenPage == Page.Departure) RestoreDepartureLedger();
+                menuPressed = null;
+                // Each jump is a fresh demo run. Skipped guests earn no ledger entries.
+                Array.Clear(clearScores, 0, clearScores.Length);
+                StageIndex = i;
+                StartStage(SeedForStage(i));
+                PlayProgressChime();
+                return true;
+            }
+            return false;
+        }
+
         private void UpdateMenu()
         {
-            // Demo shortcuts only before a run. Skipped guests earn no ledger entries.
-            var keyboard = Keyboard.current;
-            if (keyboard != null && Game == null && (ScreenPage == Page.Title || ScreenPage == Page.Intro))
-            {
-                for (int i = 0; i < guests.Length && i < 3; i++)
-                {
-                    if (!keyboard[Key.F1 + i].wasPressedThisFrame) continue;
-                    menuPressed = null;
-                    StageIndex = i;
-                    StartStage(SeedForStage(i));
-                    PlayProgressChime();
-                    return;
-                }
-            }
             if (ScreenPage == Page.Departure)
             {
                 UpdateDeparture();

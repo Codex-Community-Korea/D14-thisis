@@ -124,6 +124,7 @@ namespace BottomDeal.UI
                 return;
             }
             if (ScreenPage == Page.Title && UpdateSoundSettings()) return;
+            if (TryDemoShortcut()) return;
             UpdateMuteButton(Mouse.current);
             if (ScreenPage != Page.Table)
             {
