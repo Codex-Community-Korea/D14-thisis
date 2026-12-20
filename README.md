@@ -47,8 +47,20 @@ Kevin MacLeod (incompetech.com)가 작곡한 아래 네 곡을 [CC BY 4.0](https
 | [On the Ground](https://incompetech.com/music/royalty-free/index.html?isrc=USUAN1400030) | 독아와의 대결 |
 | [Darkening Developments](https://incompetech.com/music/royalty-free/index.html?Search=Search&isrc=USUAN1100267) | 노선생과의 대결 |
 
+## 카드 효과음
+
+패를 확인할 때와 카드를 나눠 줄 때 서로 다른 소리가 납니다. 배분음은 카드를 받는 쪽에 따라 달라집니다. 세 음원은 모두 Freesound에 [CC0 1.0](https://creativecommons.org/publicdomain/zero/1.0/)으로 공개된 자료입니다.
+
+| 사용 장면 | 원본 | 제작자 | 사용 구간 |
+| --- | --- | --- | --- |
+| 패 확인 | [Cards Loose shuffle with drawing and placing a single card](https://freesound.org/people/Cultureshock007/sounds/719539/) | Cultureshock007 | 63.679~63.859초 |
+| 손님에게 배분 | [slideCard00](https://freesound.org/people/SilverDubloons/sounds/817575/) | SilverDubloons | 0.161~0.321초 |
+| 딜러에게 배분 | [Card slide](https://freesound.org/people/BapttX/sounds/843344/) | BapttX | 0.261~0.421초 |
+
+고음질 미리듣기 MP3에서 위 구간을 잘라 저음과 피크를 줄였습니다. 시작 5ms와 끝 18ms에 페이드를 적용하고 확인음은 -30 LUFS, 배분음은 -29 LUFS로 맞췄습니다.
+
 ## 문서
 
 - [게임 규칙과 조작](docs/GAMEPLAY.md) — 진의 연습부터 세 손님의 대결과 재도전까지
 - [게임 설계 결정](docs/DECISIONS.md) — 조작을 다섯 키로 줄인 이유와 손님마다 달라지는 단서
-- [개발 기록과 검증 결과](docs/DEVELOPMENT.md) — 같은 덱에서 갈린 두 결말, 14라운드 모의 진행과 음악 전환 검사
+- [개발 기록과 검증 결과](docs/DEVELOPMENT.md) — 같은 덱에서 갈린 두 결말, 14라운드 모의 진행, 음악 전환과 카드 효과음 검사
