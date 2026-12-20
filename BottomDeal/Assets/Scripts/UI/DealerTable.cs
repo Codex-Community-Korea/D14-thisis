@@ -71,6 +71,7 @@ namespace BottomDeal.UI
         private void OnDisable()
         {
             CancelSoundDrag();
+            if (Suspended) ResumeClock();
             tableButtons?.Dispose();
             tableButtons = null;
             tableInputs.Clear();
@@ -81,7 +82,7 @@ namespace BottomDeal.UI
 
         private void QueueTableInput(InputAction.CallbackContext input)
         {
-            if (ScreenPage != Page.Table || moving != null) return;
+            if (Suspended || ScreenPage != Page.Table || moving != null) return;
             bool down = input.ReadValueAsButton();
             if (input.control is KeyControl key && down && key.device == Keyboard.current)
                 tableInputs.Add((input.time, tableInputs.Count, key.keyCode, true, default));
@@ -116,6 +117,12 @@ namespace BottomDeal.UI
 
         private void Update()
         {
+            if (Suspended)
+            {
+                // Discard the frame that restored focus, including its click and elapsed time.
+                if (!lostFocus && !appPaused) ResumeClock();
+                return;
+            }
             if (ScreenPage == Page.Title && UpdateSoundSettings()) return;
             UpdateMuteButton(Mouse.current);
             if (ScreenPage != Page.Table)
@@ -126,7 +133,7 @@ namespace BottomDeal.UI
             SampleCabinetEffect();
             if (moving != null)
             {
-                float remaining = finishTime - Time.unscaledTime;
+                float remaining = finishTime - GameTime;
                 SampleDeal(1f - Mathf.Clamp01(remaining / DealSeconds));
                 // Inputs stay locked for this frame, but only the 160 ms deal pauses the clock.
                 if (remaining < 0f)
@@ -190,7 +197,7 @@ namespace BottomDeal.UI
             if (Game.Timeouts == timeouts) return true;
 
             pressed = null;
-            timeoutUntil = Time.unscaledTime + 1.3f;
+            timeoutUntil = GameTime + 1.3f;
             if (count != Game.Deck.Count) AnimateCard(guestTurn);
             return false;
         }
@@ -248,16 +255,44 @@ namespace BottomDeal.UI
             return false;
         }
 
+        // Input timestamps stay in Unity's real-time domain. Presentation clocks
+        // exclude time away from the window, even when the OS suspends updates.
+        private bool lostFocus, appPaused, audioWasPaused;
+        private double? suspendedAt;
+        private double suspendedDuration;
+        internal bool Suspended => suspendedAt.HasValue;
+        private float GameTime => (float)((suspendedAt ?? Time.unscaledTimeAsDouble) - suspendedDuration);
+
         private void OnApplicationFocus(bool focused)
         {
-            if (!focused)
-            {
-                CancelSoundDrag();
-                tableInputs.Clear();
-                pressed = null;
-                mutePressed = false;
-                menuPressed = null;
-            }
+            lostFocus = !focused;
+            if (lostFocus) SuspendClock();
+        }
+
+        private void OnApplicationPause(bool paused)
+        {
+            appPaused = paused;
+            if (paused) SuspendClock();
+        }
+
+        private void SuspendClock()
+        {
+            if (Suspended) return;
+            suspendedAt = Time.unscaledTimeAsDouble;
+            audioWasPaused = AudioListener.pause;
+            AudioListener.pause = true;
+            CancelSoundDrag();
+            tableInputs.Clear();
+            pressed = null;
+            mutePressed = false;
+            menuPressed = null;
+        }
+
+        private void ResumeClock()
+        {
+            suspendedDuration += Time.unscaledTimeAsDouble - suspendedAt.Value;
+            suspendedAt = null;
+            AudioListener.pause = audioWasPaused;
         }
 
         private void Act(Move move)

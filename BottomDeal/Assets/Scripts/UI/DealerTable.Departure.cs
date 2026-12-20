@@ -23,7 +23,7 @@ namespace BottomDeal.UI
             ledger.SetSiblingIndex(0);
             ledger.anchoredPosition = new Vector2(460,-316);
             ScreenPage = Page.Departure;
-            pageStart = Time.unscaledTime;
+            pageStart = GameTime;
             departure.gameObject.SetActive(true);
             muteButton.gameObject.SetActive(false);
             SampleDeparture(0);
@@ -104,7 +104,7 @@ namespace BottomDeal.UI
 
         private void UpdateDeparture()
         {
-            float t = Time.unscaledTime - pageStart;
+            float t = GameTime - pageStart;
             // A burst that opened the exit should not also skip the entire departure.
             bool skip = t >= .28f && (Keyboard.current?.enterKey.wasPressedThisFrame == true ||
                 Mouse.current?.leftButton.wasPressedThisFrame == true);

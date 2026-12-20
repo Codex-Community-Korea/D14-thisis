@@ -15,6 +15,7 @@ namespace BottomDeal.UI
         // Run after the deal update. A skipped result must never appear on the next page.
         private void LateUpdate()
         {
+            if (Suspended) return;
             if (ScreenPage != Page.Table || Game == null || Game.Exposed || Game.Caught ||
                 !Game.Round.Result.HasValue || moving != null)
             {
@@ -35,7 +36,7 @@ namespace BottomDeal.UI
                     scoreChange = Label(surface,"",1687.5f,216,145,44,25,Paper,true,TextAnchor.MiddleRight);
                 }
                 settledHand = Game.Round;
-                settledAt = Time.unscaledTime;
+                settledAt = GameTime;
                 oldFill = Mathf.Clamp01((Game.Score - Game.Delta) / (float)guest.goal);
                 newFill = Mathf.Clamp01(Game.Score / (float)guest.goal);
                 settlementColor = Game.Round.Result == Outcome.Push ? Paper :
@@ -46,7 +47,7 @@ namespace BottomDeal.UI
                 scoreInterval.gameObject.SetActive(oldFill != newFill);
             }
 
-            float t = Time.unscaledTime - settledAt;
+            float t = GameTime - settledAt;
             if (t > .88f && !scoreChange.gameObject.activeSelf) return;
             float fade = 1f - DealEase((t - .64f) / .24f);
             var tint = settlementColor;

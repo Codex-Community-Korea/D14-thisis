@@ -30,11 +30,11 @@ namespace BottomDeal.UI
             {
                 responding = true;
                 responseHome = banner.anchoredPosition;
-                lessonResponseStart = Time.unscaledTime;
+                lessonResponseStart = GameTime;
             }
             bool lesson = Game.Practice != Lesson.None;
             bool hit = lesson ? Game.Practice == Lesson.Caught : Game.Caught;
-            float t = Mathf.Max(0f, lesson ? Time.unscaledTime - lessonResponseStart :
+            float t = Mathf.Max(0f, lesson ? GameTime - lessonResponseStart :
                 guest.pressure.cutInSeconds - Game.CutIn);
             SampleTableSlap(hit,t);
             float enter = DealEase(t / .095f);

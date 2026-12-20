@@ -50,7 +50,7 @@ namespace BottomDeal.UI
             moving.SetParent(surface, false);
             moving.SetAsLastSibling();
             moving.SetSiblingIndex(dealPile.GetSiblingIndex() + (fromBottom ? 0 : 1));
-            finishTime = Time.unscaledTime + DealSeconds;
+            finishTime = GameTime + DealSeconds;
             SampleDeal(0f); // No one-frame flash in the receiving row.
         }
 

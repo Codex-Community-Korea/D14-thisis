@@ -22,7 +22,7 @@ namespace BottomDeal.UI
                 riskStep = Label(surface,"",1768,218,96,44,23,Paper);
                 lookLine = Box(surface,"Look underline",1699,217,58,3,Paper);
             }
-            float now = Time.unscaledTime;
+            float now = GameTime;
             bool choice = (Game.Practice == Lesson.None || Game.PracticingDeal) && !Game.Over && !Game.Round.Result.HasValue;
             if (readoutStage != Game || !choice || readoutStageDeal != Game.PracticingDeal)
             {

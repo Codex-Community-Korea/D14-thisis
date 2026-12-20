@@ -10,17 +10,17 @@ namespace BottomDeal.UI
             private bool known, rising;
             private float start;
 
-            public void Sample(RectTransform face, bool visible, float side, bool interrupt)
+            public void Sample(RectTransform face, bool visible, float side, bool interrupt, float now)
             {
                 if (visible && !known)
                 {
-                    start = Time.unscaledTime;
+                    start = now;
                     rising = true;
                 }
                 known = visible;
                 if (!rising) return;
 
-                float u = Mathf.Clamp01((Time.unscaledTime - start) / .18f);
+                float u = Mathf.Clamp01((now - start) / .18f);
                 float halfHeight = face.rect.height * .5f;
                 Vector2 home = new Vector2(face.rect.width * .5f, -halfHeight);
                 if (interrupt || !visible || u >= 1f)
@@ -48,8 +48,8 @@ namespace BottomDeal.UI
         private void SamplePeeks(bool interrupt = false)
         {
             interrupt |= Game.Exposed || Game.CutIn > 0 || Game.Round.Result.HasValue;
-            topLift.Sample(top.Root, Game.TopKnown, -1f, interrupt);
-            bottomLift.Sample(bottom.Root, Game.BottomKnown, 1f, interrupt);
+            topLift.Sample(top.Root, Game.TopKnown, -1f, interrupt, GameTime);
+            bottomLift.Sample(bottom.Root, Game.BottomKnown, 1f, interrupt, GameTime);
         }
     }
 }

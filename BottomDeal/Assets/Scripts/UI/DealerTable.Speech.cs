@@ -79,9 +79,9 @@ namespace BottomDeal.UI
                     speechText.resizeTextMaxSize = 28;
                 }
                 speechText.text = GuestLines[line,StageIndex];
-                speechUntil = Time.unscaledTime + 2.5f;
+                speechUntil = GameTime + 2.5f;
             }
-            if (speech != null) speech.gameObject.SetActive(Time.unscaledTime < speechUntil);
+            if (speech != null) speech.gameObject.SetActive(GameTime < speechUntil);
         }
     }
 }
